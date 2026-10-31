@@ -788,19 +788,22 @@
                 </div>
             </div>
 
-            <!-- II. BẰNG LÁI ĐANG CÓ — hỏi SAU khi đã có ảnh trang chủ -->
+            <!-- II. BẰNG LÁI ĐANG CÓ — hỏi SAU khi đã có ảnh trang chủ.
+                 Hiện theo hạng đăng ký (datBangDangCoTheoHang): A1 → ẩn cả mục; A → chỉ hỏi bằng A1. -->
+            <div id="khoi_bang_dang_co">
             <div class="section-title">II. Bằng Lái Bạn Đang Có (nếu có)</div>
             <div class="note">Chưa có bằng lái nào thì bỏ qua mục này, bấm gửi luôn.</div>
             <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
-                <label class="check-card">
+                <label class="check-card" id="lbl_co_bang_moto">
                     <input type="checkbox" id="cb_co_bang_moto" onchange="capNhatKhoiUpGplx()">
-                    <span><b>🏍 Có bằng MÔ TÔ</b> (A1, A2, A...)</span>
+                    <span id="txt_co_bang_moto"><b>🏍 Có bằng MÔ TÔ</b> (A1, A2, A...)</span>
                 </label>
                 <label class="check-card" id="lbl_co_bang_oto">
                     <input type="checkbox" id="cb_co_bang_oto" onchange="capNhatKhoiUpGplx()">
                     <span><b>🚗 Có bằng Ô TÔ</b> (B, C, D... — chỉ chụp hạng cao nhất)</span>
                 </label>
                 <div style="font-size:12px;color:#888;font-family:var(--font-mono);" id="ghi_chu_nang_hang"></div>
+            </div>
             </div>
 
             <!-- Ảnh chụp bằng lái cứng — chỉ hiện khi tick -->
@@ -1844,6 +1847,30 @@
             if (el && el.value) hienMoTaHang(el.value);
         });
 
+        // ===== PAGE 2: mục "Bằng lái đang có" theo HẠNG ĐĂNG KÝ =====
+        // · A1 (A1m): chỉ hỏi bằng Ô TÔ (bằng mô tô không liên quan khi học hạng thấp nhất).
+        // · A  (Am) : hỏi bằng mô tô hạng A1 + bằng ô tô.
+        // · Ô tô    : hỏi cả mô tô lẫn ô tô (nâng hạng cần bằng ô tô hạng thấp hơn).
+        const TXT_MOTO_MAC_DINH = '<b>🏍 Có bằng MÔ TÔ</b> (A1, A2, A...)';
+        function datBangDangCoTheoHang(hang) {
+            const cbMoto = document.getElementById('cb_co_bang_moto');
+            const lblMoto = document.getElementById('lbl_co_bang_moto');
+            const txtMoto = document.getElementById('txt_co_bang_moto');
+            const lblOto = document.getElementById('lbl_co_bang_oto');
+            lblOto.style.display = '';
+            if (hang === 'A1m') {
+                cbMoto.checked = false;
+                lblMoto.style.display = 'none';
+            } else {
+                lblMoto.style.display = '';
+                txtMoto.innerHTML = hang === 'Am' ? '<b>🏍 Có bằng MÔ TÔ hạng A1</b>' : TXT_MOTO_MAC_DINH;
+            }
+        }
+        // Dùng chung cho trang 3: nhóm bằng nào được hỏi với hạng này
+        function nhomBangTheoHang(hang) {
+            return hang === 'A1m' ? ['oto'] : ['moto', 'oto'];
+        }
+
         // ===== PAGE 2: GPLX checkbox + upload toggling =====
         function capNhatKhoiUpGplx() {
             const hasMoto = document.getElementById('cb_co_bang_moto').checked;
@@ -2011,6 +2038,7 @@
 
         // ===== PAGE 1: Validate + chuyển sang Page 2 =====
         async function nopPage1() {
+            window._nop_moi = false; window._cap_nhat_anh_cu = false;   // phiên nộp mới
             if (diToiThieu(document.getElementById('step1'))) return;   // cuộn tới ô thiếu đầu tiên
             const hang = document.getElementById('hang_dk').value;
             if(!hang) {
@@ -2190,6 +2218,7 @@
                 lblOto.style.background = '';
                 ghiChu.innerHTML = '';
             }
+            datBangDangCoTheoHang(hang);
             capNhatKhoiUpGplx();
 
             // Hiển thị banner OCR data
@@ -2266,6 +2295,7 @@
                 }).eq('id', row.id);
 
                 // Listen tới CHO_KHACH_XEM → hiện form chỉnh sửa
+                window._nop_moi = false;
                 langNgheKetQua(row.id);
             };
 
@@ -2276,6 +2306,7 @@
                     await db.from('ho_so_inbox').update({ local_hoc_vien_id: existingId }).eq('id', row.id);
                     row.local_hoc_vien_id = existingId;
                 }
+                window._cap_nhat_anh_cu = true;
                 chuyenSangPage2_TuOCR(row);
             };
 
@@ -2358,6 +2389,9 @@
                 }).eq('id', rowId);
                 if (errU) throw errU;
 
+                // Lần nộp MỚI → trang 3 chỉ hiện thông tin đã đọc, không hiện các mục bổ sung.
+                // (Đi từ nút "CHỈ CẬP NHẬT ẢNH" của hồ sơ trùng thì vẫn là hồ sơ cũ.)
+                window._nop_moi = !window._cap_nhat_anh_cu;
                 langNgheKetQua(rowId);
             } catch(e) {
                 alert("Lỗi: " + e.message);
@@ -2691,7 +2725,6 @@
 
         // Khối "IV. Ảnh đã gửi sai? Chụp/chọn lại" (chỉ dựng bằng JS → không trùng id với #step3)
         function taoKhoiAnhLai(formDiv, hs) {
-            const motoOnly = ['A1m', 'Am'].includes(hs.hang_dk || '');
             const the = (loai, tieuDe, phu) => '<div class="upload-card"><div class="title">' + tieuDe + '</div><div class="subtitle">' + phu +
                 '</div><input type="file" id="lai_files_' + loai + '" accept="image/*" multiple></div>';
             const kh = document.createElement('div');
@@ -2705,8 +2738,7 @@
                 the('vnetraffic', '[+] VNeTraffic — Trang chủ', 'Ảnh màn hình sau khi đăng nhập') +
                 '</div>' +
                 '<div class="section-title" style="margin-top:16px;">Bằng lái đã có</div>' +
-                dungKhoiGplx('moto', 'lai_files_', false) +
-                (motoOnly ? '' : dungKhoiGplx('oto', 'lai_files_', false)) +
+                nhomBangTheoHang(hs.hang_dk || '').map(nh => dungKhoiGplx(nh, 'lai_files_', false)).join('') +
                 '<button type="button" class="btn-main" data-act="gui-anh-lai">GỬI ẢNH MỚI &amp; ĐỌC LẠI</button>';
             return kh;
         }
@@ -2758,6 +2790,7 @@
                 document.getElementById('inline-xacnhan')?.remove();
                 document.getElementById('loading-spinner-box').classList.remove('hidden');
                 document.querySelector('#loading-spinner-box div:nth-child(2)').innerText = 'Hệ thống đang đọc lại ảnh mới...';
+                window._nop_moi = false;
                 langNgheKetQua(hsId);
             } catch (e) {
                 alert('Lỗi gửi ảnh: ' + (e.message || e));
@@ -2774,7 +2807,9 @@
             window._hs_id_xacnhan = hs.id;
             window._hs_hien_tai_hang = hs.hang_dk || '';
             // Đánh dấu form đang ở chế độ KHÔI PHỤC (hồ sơ cũ) thay vì lần nộp mới
-            window._is_recovery_mode = !!(hs.trang_thai === 'CHO_KHACH_XEM' || hs.trang_thai === 'KHACH_DA_SUA' || hs.trang_thai === 'HOAN_TAT');
+            // Lần nộp mới vừa xong (cờ _nop_moi) cũng ở CHO_KHACH_XEM nhưng KHÔNG phải khôi phục.
+            const nopMoi = !!window._nop_moi;
+            window._is_recovery_mode = !nopMoi && !!(hs.trang_thai === 'CHO_KHACH_XEM' || hs.trang_thai === 'KHACH_DA_SUA' || hs.trang_thai === 'HOAN_TAT');
 
             // 1. Ẩn spinner, timeout box và lỗi box
             document.getElementById('loading-spinner-box').classList.add('hidden');
@@ -2824,7 +2859,9 @@
 
             // 3d. Nút "Tải lại từ CSDL" — đồng bộ lại data trực tiếp từ SQL Server
             //     (dùng khi Supabase row bị thiếu data do agent lỗi giữa chừng)
-            if (hs.local_hoc_vien_id) {
+            // Lần nộp mới: chỉ cần thanh này khi còn thiếu CCCD/ngày sinh (tự đồng bộ lại).
+            const thieuCot = !((i.so_cccd || i.so_cccd_goc) && i.ngay_sinh);
+            if (hs.local_hoc_vien_id && (!nopMoi || thieuCot)) {
                 const syncBar = document.createElement('div');
                 syncBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent-color);padding:10px 14px;margin-bottom:16px;color:#0a5a73;font-size:13px;font-family:var(--font-mono);';
                 syncBar.innerHTML = '<span>💡 Nếu thông tin còn trống, bấm để tải lại từ CSDL trung tâm:</span>'
@@ -2985,10 +3022,21 @@
             const btnFinal = q('#btnFinal');
             if (btnFinal) btnFinal.onclick = hoanTatHoSo;
 
-            // 10b. Khối gửi lại ảnh (OCR lại) + thanh "còn thiếu" + ô ảnh có xem trước
+            // 10b. Khối gửi lại ảnh (OCR lại). Lần nộp mới: GẬP lại sau 1 nút — người nộp
+            //      thấy thiếu/sai mới bấm mở; xem/bổ sung hồ sơ cũ thì mở sẵn như trước.
             if (btnFinal && hs.local_hoc_vien_id) {
                 const khAnh = taoKhoiAnhLai(formDiv, hs);
                 btnFinal.parentNode.insertBefore(khAnh, btnFinal);
+                if (nopMoi) {
+                    khAnh.style.display = 'none';
+                    const nutMo = document.createElement('button');
+                    nutMo.type = 'button';
+                    nutMo.className = 'btn-main';
+                    nutMo.style.cssText = 'background:#fff;color:#14171a;border:1px dashed #14171a;margin:16px 0;';
+                    nutMo.innerText = '＋ CẦN BỔ SUNG / GỬI LẠI ẢNH? (bấm để mở)';
+                    nutMo.onclick = () => { khAnh.style.display = ''; nutMo.remove(); khAnh.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+                    khAnh.parentNode.insertBefore(nutMo, khAnh);
+                }
                 khAnh.querySelector('[data-act="gui-anh-lai"]').onclick = () => guiAnhMoiOcrLai(formDiv);
             }
             gplxKhoiTao(formDiv);
