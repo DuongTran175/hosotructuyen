@@ -1914,23 +1914,84 @@
             return _sessionId;
         }
 
-        async function uploadFiles(inputId, folderPrefix) {
+        // ===== TẢI ẢNH LÊN: nén trước + thời hạn + thử lại (31/10/2026) =====
+        // Ảnh chụp màn hình VNeID là PNG 2–3 MB; trên mạng điện thoại ~30–45 KB/s
+        // mỗi ảnh mất 60–100 giây, tải 2 ảnh lần lượt mà không có thời hạn → màn hình
+        // "AI đang phân tích" treo mãi trong khi thực ra AI chưa nhận được ảnh nào.
+        // Máy chủ vốn thu mọi ảnh về JPEG cạnh dài 1600 px trước khi đưa AI đọc
+        // (backend/main.py compress_image) → nén sẵn ở đây KHÔNG giảm chất lượng đọc.
+        const ANH_CANH_TOI_DA = 1600;
+        const ANH_CHAT_LUONG = 0.88;
+        const TAI_LEN_HAN_MS = 90000;   // mỗi lượt gửi 1 ảnh
+        const TAI_LEN_SO_LAN = 3;
+
+        function hienTienDoTaiLen(txt) {
+            const el = document.querySelector('#loading-spinner-box div:nth-child(2)');
+            if (el) el.innerText = txt;
+        }
+
+        // Trả { blob, ten } — JPEG đã thu nhỏ; giải mã lỗi (HEIC trên trình duyệt
+        // không hỗ trợ…) hoặc nén ra to hơn bản gốc thì giữ nguyên tệp gốc.
+        async function nenAnhTaiLen(file) {
+            const tenGoc = file.name.replace(/[^a-zA-Z0-9.]/g, '') || 'img.jpg';
+            try {
+                const bm = await _giaiMaAnh(file);
+                const W = bm.width || bm.naturalWidth, H = bm.height || bm.naturalHeight;
+                if (!W || !H) throw new Error('kich_thuoc');
+                const k = Math.min(1, ANH_CANH_TOI_DA / Math.max(W, H));
+                const w = Math.round(W * k), h = Math.round(H * k);
+                const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                const cx = cv.getContext('2d');
+                cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);   // PNG trong suốt → nền trắng
+                cx.drawImage(bm, 0, 0, w, h);
+                if (bm.close) { try { bm.close(); } catch (e) {} }
+                const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', ANH_CHAT_LUONG));
+                if (!blob || blob.size >= file.size) return { blob: file, ten: tenGoc };
+                return { blob, ten: tenGoc.replace(/\.[^.]*$/, '') + '.jpg' };
+            } catch (e) {
+                return { blob: file, ten: tenGoc };
+            }
+        }
+
+        // Gửi 1 ảnh, có thời hạn và tự thử lại. Mỗi lượt dùng TÊN MỚI: lượt trước
+        // có thể đã lên tới kho dù trình duyệt hết chờ → trùng tên sẽ báo "đã tồn tại".
+        async function taiMotAnh(taoTen, blob, nhan) {
+            let loiCuoi = null;
+            for (let lan = 1; lan <= TAI_LEN_SO_LAN; lan++) {
+                const fileName = taoTen();
+                if (lan > 1) hienTienDoTaiLen(`${nhan} — mạng chậm, đang thử lại lần ${lan}...`);
+                try {
+                    const kq = await Promise.race([
+                        db.storage.from(STORAGE_BUCKET).upload(fileName, blob, { contentType: blob.type || 'image/jpeg' }),
+                        new Promise((_, loi) => setTimeout(() => loi(new Error('het_thoi_gian')), TAI_LEN_HAN_MS)),
+                    ]);
+                    if (kq && kq.data) return fileName;
+                    loiCuoi = (kq && kq.error) ? new Error(kq.error.message) : new Error('khong_ro');
+                } catch (e) { loiCuoi = e; }
+                console.error(`Upload lỗi [${fileName}] lần ${lan}:`, loiCuoi && loiCuoi.message);
+            }
+            throw loiCuoi || new Error('khong_ro');
+        }
+
+        // nhanTienDo: chữ hiện trên màn chờ (vd "Đang gửi ảnh 1/2"); bỏ trống thì không đổi.
+        // batBuoc: ảnh không gửi được thì NÉM LỖI (để không tạo hồ sơ thiếu ảnh).
+        async function uploadFiles(inputId, folderPrefix, nhanTienDo, batBuoc) {
             const input = document.getElementById(inputId); let urls = [];
             if(input.files.length > 0) {
                 const sid = getSessionId();
                 let c = 0;
                 for(let file of input.files) {
                     c++;
-                    // Đảm bảo tên file luôn có phần tên hợp lệ (tránh tên tiếng Việt gây lỗi upload)
-                    const cleanName = file.name.replace(/[^a-zA-Z0-9.]/g, '') || 'img.jpg';
-                    const fileName = `${sid}_${Date.now()}_${c}_${folderPrefix}_${cleanName}`;
-                    const { data, error } = await db.storage.from(STORAGE_BUCKET).upload(fileName, file);
-                    if(data) {
+                    const nhan = nhanTienDo ? (input.files.length > 1 ? `${nhanTienDo} (${c}/${input.files.length})` : nhanTienDo) : 'Đang gửi ảnh';
+                    if (nhanTienDo) hienTienDoTaiLen(nhan + ' — đang chuẩn bị...');
+                    const { blob, ten } = await nenAnhTaiLen(file);
+                    if (nhanTienDo) hienTienDoTaiLen(`${nhan} (${Math.max(1, Math.round(blob.size / 1024))} KB)...`);
+                    try {
                         // Bucket PRIVATE → lưu STORAGE PATH (không dùng public URL).
                         // Agent (service_role) tải bằng path này.
-                        urls.push(fileName);
-                    } else if(error) {
-                        console.error(`Upload lỗi [${folderPrefix}]:`, error.message);
+                        urls.push(await taiMotAnh(() => `${sid}_${Date.now()}_${c}_${folderPrefix}_${ten}`, blob, nhan));
+                    } catch (e) {
+                        if (batBuoc) throw new Error('Không gửi được ảnh lên hệ thống (mạng quá yếu hoặc bị ngắt). Vui lòng kiểm tra kết nối 4G/Wi-Fi rồi bấm gửi lại.');
                     }
                 }
             } return urls;
@@ -1992,11 +2053,11 @@
                 // 1. Upload VNeID lên Supabase Storage
                 chuyenManHinh('loading-overlay');
                 document.getElementById('loading-spinner-box').classList.remove('hidden');
-                document.querySelector('#loading-spinner-box div:nth-child(2)').innerText = 'AI đang phân tích VNeID & kiểm tra hồ sơ trùng...';
                 document.getElementById('timeout-box').classList.add('hidden');
 
-                const vneidMain = await uploadFiles('files_vneid_main', 'vneid_main');
-                const vneidSub  = await uploadFiles('files_vneid_sub',  'vneid_sub');
+                const vneidMain = await uploadFiles('files_vneid_main', 'vneid_main', 'Đang gửi ảnh VNeID 1/2', true);
+                const vneidSub  = await uploadFiles('files_vneid_sub',  'vneid_sub',  'Đang gửi ảnh VNeID 2/2', true);
+                hienTienDoTaiLen('AI đang phân tích VNeID & kiểm tra hồ sơ trùng...');
 
                 const anh = {
                     files_vneid_main: vneidMain,
@@ -2267,12 +2328,13 @@
 
                 // Upload các ảnh còn lại (GPLX + VNeTraffic) — VNeID đã upload ở Page 1
                 const anhGplx = {};
-                const upTrang2 = (iid, ten) => uploadFiles(iid, ten);
+                const upTrang2 = (iid, ten) => uploadFiles(iid, ten, 'Đang gửi ảnh bằng lái', true);
                 if (hasMoto) await gplxTaiLen(document.getElementById('step2'), 'files_', 'moto', anhGplx, upTrang2);
                 if (hasOto)  await gplxTaiLen(document.getElementById('step2'), 'files_', 'oto',  anhGplx, upTrang2);
                 const gplxMoto  = anhGplx.files_gplx_moto || [];
                 const gplxOto   = anhGplx.files_gplx_oto  || [];
-                const vntraffic = await uploadFiles('files_vnetraffic', 'vt');
+                const vntraffic = await uploadFiles('files_vnetraffic', 'vt', 'Đang gửi ảnh VNeTraffic', true);
+                hienTienDoTaiLen('Hệ thống đang trích xuất dữ liệu...');
 
                 const anh = {
                     files_vneid_main: curAnh.files_vneid_main || curAnh.files_vneid || [],  // backward compat
@@ -3424,9 +3486,13 @@
             let c = 0;
             for (let file of input.files) {
                 c++;
-                const fileName = `${sid}_bs_${Date.now()}_${c}_${folderPrefix}_${file.name.replace(/[^a-zA-Z0-9.]/g, '')}`;
-                const { data } = await db.storage.from(STORAGE_BUCKET).upload(fileName, file);
-                if (data) urls.push(fileName);   // PRIVATE bucket → lưu storage path
+                const { blob, ten } = await nenAnhTaiLen(file);
+                // PRIVATE bucket → lưu storage path
+                try {
+                    urls.push(await taiMotAnh(() => `${sid}_bs_${Date.now()}_${c}_${folderPrefix}_${ten}`, blob, 'Đang gửi ảnh'));
+                } catch (e) {
+                    throw new Error('Không gửi được ảnh lên hệ thống (mạng quá yếu hoặc bị ngắt). Vui lòng kiểm tra kết nối rồi thử lại.');
+                }
             }
             return urls;
         }
