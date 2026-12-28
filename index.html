@@ -562,6 +562,47 @@
             .the-de-xuat .tdx-dong { grid-template-columns: 1fr; }
             .thanh-thieu { flex-wrap: wrap; }
         }
+        /* ===== TRANG ĐẦU + TRA CỨU BỔ SUNG ===== */
+        .dung-sai { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 14px; } .dung-sai figure { margin:0; border:1px solid var(--line); background:#fff; } .dung-sai svg { display:block; width:100%; height:auto; max-height:130px; } .dung-sai figcaption { padding:7px 8px; font-size:12px; font-weight:bold; line-height:1.45; }
+        .upload-card.o-anh.anh-nghi, #form-bo-sung .upload-card.anh-nghi { border:2px dashed var(--warn) !important; background-color:#ffedb3 !important; } .anh-nghi .bs-nhan { color:#9a3a00 !important; }
+        .hop-sai { grid-column:1 / -1; margin-top:-6px; } .hop-sai.nghi { background:#fff3cf; border-color:var(--warn); color:#6b2c00; }
+        .hai-cot { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
+        .chon-viec { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .the-viec { display:flex; flex-direction:column; align-items:center; gap:6px; padding:30px 18px; background:var(--surface); border:1px solid var(--border-color); color:var(--text-color); font-family:var(--font-mono); cursor:pointer; text-align:center; transition:.15s; }
+        .the-viec:hover, .the-viec:active { background:var(--accent-soft); border-color:var(--accent-color); }
+        .tv-icon { width:64px; height:64px; display:flex; align-items:center; justify-content:center; background:var(--accent-color); color:#fff; margin-bottom:8px; }
+        .tv-icon.toi { background:var(--text-color); }
+        .tv-ten { font-size:17px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; }
+        .tv-phu { font-size:13px; color:var(--text-soft); line-height:1.5; }
+        .bs-khung { border:1px solid #14171a; margin-top:24px; background:#fff; scroll-margin-top:62px; }
+        .bs-dau { background:#14171a; color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+        .bs-dau b { font-size:17px; letter-spacing:1px; } .bs-dau span { font-size:12px; padding:3px 10px; border:1px solid #5b6167; }
+        .bs-than { padding:18px; }
+        .bs-ten { font-size:18px; font-weight:800; margin-bottom:12px; }
+        .bs-tien { flex-wrap:nowrap; align-items:flex-start; margin-bottom:14px; }
+        .bs-tien .progress-step { flex-direction:column; gap:5px; } .bs-tien .progress-label { display:block; margin:0; color:var(--text-soft); }
+        .bs-tien .progress-line { flex:1; max-width:90px; margin:15px 4px 0; width:auto; }
+        .bs-tong { background:#fff3cf; border:1px solid var(--warn); border-left-width:4px; padding:12px 14px; font-size:13px; line-height:1.6; }
+        .bs-tong b { display:block; font-size:15px; } .bs-tong mark { background:#ffdf80; padding:0 4px; } .bs-tong.du { background:#e3f4e5; border-color:var(--ok); }
+        #form-bo-sung .section-title { margin-top:24px; } #form-bo-sung .gplx-de-xuat-tong { display:none; }
+        .bs-khoi { background:none !important; border:0 !important; padding:0 !important; margin:0 !important; }
+        #form-bo-sung .upload-grid { margin-bottom:12px; }
+        .bs-nhan { font-size:12px; font-weight:bold; letter-spacing:.5px; color:var(--text-soft); margin-bottom:4px; }
+        .o-thieu > .bs-nhan, .bs-bang.thieu .bs-nhan { color:#9a3a00; } .bs-co .bs-nhan, .co-anh > .bs-nhan { color:var(--ok); }
+        #form-bo-sung .upload-card.bs-co { border:1px solid var(--line) !important; background:#fbfbf9; padding:14px 48px 14px 14px; text-align:left; } #form-bo-sung .upload-card.bs-co::before { display:none; }
+        .bs-ds { border:1px solid var(--line); border-bottom:0; }
+        .bs-dong { padding:11px 14px; border-bottom:1px solid var(--line); } .bs-bang { padding:12px 14px; border:1px solid var(--line); margin-bottom:12px; background:#fbfbf9; }
+        .bs-dong-dau { display:flex; justify-content:space-between; align-items:center; gap:12px; } .bs-dong-dau > div { min-width:0; }
+        .bs-k { font-size:11px; color:var(--text-soft); text-transform:uppercase; letter-spacing:1px; } .bs-v { font-size:14px; font-weight:bold; margin-top:2px; overflow-wrap:anywhere; } .bs-dong-dau .kt-nut { flex-shrink:0; }
+        .bs-o { display:none; margin-top:10px; } .mo > .bs-o, .bs-dong.thieu > .bs-o { display:block; }
+        .bs-dong.thieu, .bs-bang.thieu { background:#fff3cf; box-shadow:inset 4px 0 0 var(--warn); } .bs-dong.thieu.xong { background:#eef8ef; box-shadow:inset 4px 0 0 var(--ok); }
+        .bs-dong.thieu:not(.xong) .bs-v { color:#9a3a00; }
+        .bs-het { margin-top:16px; border:1px solid var(--line); } .bs-het summary { padding:12px 14px; cursor:pointer; font-size:13px; font-weight:bold; } .bs-het .note { border-width:0 0 0 3px; }
+        .thanh-bs { position:sticky; bottom:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:10px; margin:16px 0 0; padding:10px 14px; background:#fff3cf; border:1px solid var(--warn); color:#6b2c00; font-weight:bold; font-size:13px; }
+        .thanh-bs.du { background:#e3f4e5; border-color:var(--ok); color:#1b5e20; } .thanh-bs.du .tt-di { display:none; }
+        .thanh-bs .tt-di { flex-shrink:0; padding:7px 14px; background:#14171a; color:#fff; border:1px solid #14171a; font-family:var(--font-mono); font-size:12px; font-weight:bold; cursor:pointer; }
+        .bs-khac { display:block; margin:14px auto 0; background:none; border:0; text-decoration:underline; font-family:var(--font-mono); font-size:13px; color:var(--accent-hover); cursor:pointer; }
+        @media (max-width:768px) { .chon-viec, .hai-cot { grid-template-columns:1fr; } .the-viec { padding:24px 14px; } .bs-than { padding:14px 12px; } }
     </style>
 </head>
 <body>
@@ -647,7 +688,8 @@
         <button class="nav-close" type="button" onclick="dongMenu()" aria-label="Đóng menu">✕</button>
         <div class="sidebar-logo"><img data-th="logo" src="IMG_2356.JPG" alt="Logo" onerror="this.outerHTML='<span style=\'font-size: 28px;\'>◯</span>'"><span data-th="ten">Dương Trần</span></div>
         <div class="nav-group-title">Hồ Sơ Học Viên</div>
-        <div class="nav-item active" id="nav-step1" onclick="chuyenManHinh('step1')">Khởi Tạo Hồ Sơ</div>
+        <div class="nav-item" onclick="chuyenManHinh('box-chon')">Trang Đầu</div>
+        <div class="nav-item" id="nav-step1" onclick="chuyenManHinh('step1')">Khởi Tạo Hồ Sơ</div>
         <div class="nav-item" id="nav-tracuu" onclick="chuyenManHinh('box-tracuu')">Tra Cứu Dữ Liệu</div>
         <div class="nav-group-title" style="margin-top: 26px;">Hỗ Trợ</div>
         <div class="nav-item" onclick="moWelcome()">Hướng Dẫn 4 Bước</div>
@@ -664,21 +706,38 @@
             </div>
         </div>
 
+        <!-- ===== TRANG ĐẦU: HAI LỰA CHỌN ===== -->
+        <div class="container-main" id="box-chon">
+            <h2 class="title-main">Bạn Cần Làm Gì?</h2>
+            <div class="chon-viec">
+                <button type="button" class="the-viec" onclick="chuyenManHinh('step1')">
+                    <span class="tv-icon"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                    <span class="tv-ten">Nộp hồ sơ mới</span>
+                    <span class="tv-phu">Tôi chưa nộp hồ sơ, hoặc học thêm hạng khác</span>
+                </button>
+                <button type="button" class="the-viec" onclick="chuyenManHinh('box-tracuu')">
+                    <span class="tv-icon toi"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.1"/><line x1="15.4" y1="15.4" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+                    <span class="tv-ten">Tra cứu, bổ sung</span>
+                    <span class="tv-phu">Tôi đã nộp, muốn xem hoặc gửi thêm giấy tờ</span>
+                </button>
+            </div>
+        </div>
+
         <div id="box-tracuu" class="container-main hidden">
-            <h2 class="title-main">Tra Cứu Hồ Sơ</h2>
-            <div class="note">Nhập chính xác số CCCD, <b>ngày sinh</b> và Hạng bằng lái để truy xuất dữ liệu đã nộp. (Bắt buộc đúng ngày sinh để bảo vệ thông tin của bạn.)</div>
-            <div class="form-group"><label>Số CCCD / Mã Định Danh:</label><input type="text" id="cccd_tracuu_input" class="form-control" placeholder="Ví dụ: 031092..."></div>
+            <h2 class="title-main">Tra Cứu, Bổ Sung Hồ Sơ</h2>
+            <div class="note">Nhập <b>số căn cước</b> và <b>ngày sinh</b> in ở mặt trước thẻ căn cước.</div>
+            <div class="form-group"><label>Số căn cước (12 số):</label><input type="text" inputmode="numeric" id="cccd_tracuu_input" class="form-control" placeholder="Ví dụ: 031092..."></div>
             <div class="form-group"><label>Ngày sinh (dd/mm/yyyy):</label><input type="text" id="ngaysinh_tracuu_input" class="form-control" placeholder="Ví dụ: 15/03/1990"></div>
-            <div class="form-group"><label>Hạng Đào Tạo:</label>
+            <div class="form-group" id="o_hang_tracuu" style="display:none;"><label>Hạng cần xem:</label>
                 <select id="hang_tracuu_input" class="form-control">
                     <option value="">-- Lựa chọn --</option><option value="A1m">A1m</option><option value="Am">Am</option><option value="B.01">B.01</option><option value="B">B</option><option value="C1">C1</option><option value="Cm">Cm</option><option value="D1">D1</option><option value="D2">D2</option><option value="Dm">Dm</option><option value="CE">CE</option>
                 </select>
             </div>
-            <button onclick="traCuuThuCong()" class="btn-main" id="btn-tracuu">TÌM KIẾM DỮ LIỆU</button>
+            <button onclick="traCuuThuCong()" class="btn-main" id="btn-tracuu">XEM HỒ SƠ CỦA TÔI</button>
 <div id="ket-qua-tracuu"></div>
         </div>
 
-        <div class="container-main" id="step1">
+        <div class="container-main hidden" id="step1">
             <!-- Progress Bar -->
             <div class="progress-bar-container" id="progress-bar">
                 <div class="progress-step">
@@ -705,12 +764,17 @@
             <h2 class="title-main">Bước 1 — Thông Tin Cá Nhân</h2>
 
             <div class="section-title">I. Thông Tin Bắt Buộc</div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="hai-cot">
                 <div class="form-group">
                     <label>Hạng Đào Tạo (*):</label>
                     <select id="hang_dk" class="form-control" data-bb>
-                        <option value="">-- Chọn Hạng --</option><option value="A1m">A1m</option><option value="Am">Am</option><option value="B.01">B.01</option><option value="B">B</option><option value="C1">C1</option><option value="Cm">Cm</option><option value="D1">D1</option><option value="D2">D2</option><option value="Dm">Dm</option><option value="CE">CE</option>
+                        <option value="">-- Chọn Hạng --</option><optgroup label="Học mới"><option value="A1m">A1m</option><option value="Am">Am</option><option value="B.01">B.01</option><option value="B">B</option><option value="C1">C1</option></optgroup><optgroup label="Nâng hạng (đã có bằng ô tô)"><option value="Cm">Cm</option><option value="D2">D2</option><option value="Dm">Dm</option><option value="CE">CE</option></optgroup>
                     </select>
+                </div>
+                <!-- Chỉ hiện khi chọn hạng nâng — danh sách theo biểu phí -->
+                <div class="form-group" id="box_nang_tu" style="display:none;">
+                    <label>Nâng từ hạng nào (*):</label>
+                    <select id="nang_tu" class="form-control" data-bb></select>
                 </div>
             </div>
 
@@ -734,6 +798,10 @@
                 • <b>Ảnh 1 — phần trên:</b> ảnh chân dung, số định danh, họ tên, ngày sinh.<br>
                 • <b>Ảnh 2 — cuộn xuống:</b> ngày cấp, số CMND 9 số (nếu có) và số thuê bao di động.<br>
                 Bấm nút <b>?</b> ở góc mỗi ô để xem hoạt ảnh chỉ từng bước.
+            </div>
+            <div class="dung-sai">
+                <figure><svg viewBox="0 0 120 86" role="img" aria-label="Màn hình điện thoại"><rect width="120" height="86" fill="#dfe9ee"/><rect x="38" y="4" width="44" height="78" rx="6" fill="#14171a"/><rect x="41" y="9" width="38" height="68" fill="#fff"/><rect x="41" y="9" width="38" height="8" fill="#eef2f4"/><rect x="46" y="12" width="28" height="2.4" fill="#5b6770"/><rect x="44" y="20" width="32" height="20" rx="2" fill="#cfe6dd"/><rect x="47" y="24" width="8" height="11" fill="#7fa596"/><rect x="58" y="25" width="15" height="2.4" fill="#4c6b60"/><rect x="58" y="30" width="12" height="2.4" fill="#4c6b60"/><path d="M45 46h30M45 53h24M45 60h28M45 67h20" stroke="#a9b4bb" stroke-width="2.4"/></svg><figcaption class="mh-ok">✓ Đúng: màn hình VNeID, có chữ <u>CĂN CƯỚC ĐIỆN TỬ</u></figcaption></figure>
+                <figure><svg viewBox="0 0 120 86" role="img" aria-label="Thẻ cứng chụp bằng máy ảnh"><rect width="120" height="86" fill="#8a6f52"/><path d="M0 22h120M0 50h120M0 74h120" stroke="#7a6146" stroke-width="2"/><g transform="rotate(-5 60 43)"><rect x="18" y="16" width="84" height="54" rx="4" fill="#d9ecec" stroke="#5e7f86"/><rect x="24" y="30" width="18" height="24" fill="#8fa9b0"/><rect x="48" y="24" width="46" height="3.6" fill="#b8443a"/><rect x="48" y="33" width="38" height="3.4" fill="#5e7f86"/><rect x="48" y="41" width="42" height="3.4" fill="#5e7f86"/><rect x="48" y="49" width="30" height="3.4" fill="#5e7f86"/></g><path d="M22 14l76 58M98 14L22 72" stroke="#c0392b" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg><figcaption class="mh-sai">✗ Sai: thẻ cứng, in chữ <u>CĂN CƯỚC CÔNG DÂN</u></figcaption></figure>
             </div>
             <div class="upload-grid">
                 <div class="upload-card" id="card_vneid_main">
@@ -1060,13 +1128,6 @@
         const _agentUsername = new URLSearchParams(window.location.search).get('agent') || '';
 
         // ===== ONBOARDING: Welcome Modal =====
-        function kiemTraWelcome() {
-            const daXem = localStorage.getItem('dt_welcome_done');
-            if (!daXem) {
-                const modal = document.getElementById('welcome-modal');
-                modal.style.display = 'flex';
-            }
-        }
         // ===== MENU TRƯỢT (điện thoại) =====
         function moMenu() {
             document.getElementById('sidebar').classList.add('open');
@@ -1101,7 +1162,7 @@
                 // cửa sổ khác thì rất khó chịu. Học viên bấm "?" khi cần.
             }
         }
-        window.addEventListener('DOMContentLoaded', kiemTraWelcome);
+        // Trang đầu đã có 2 lựa chọn: hướng dẫn chỉ mở khi bấm nút i
 
         // ============================================================
         // HOẠT ẢNH HƯỚNG DẪN CHỤP ẢNH
@@ -1818,6 +1879,16 @@
                 'Ô tô đầu kéo kéo sơ mi rơ moóc'] }
         };
 
+        // Nâng từ hạng nào — khớp danh sách mức thu/biểu phí trên máy tính
+        const NANG_TU = { Cm: ['B', 'C1'], D2: ['B', 'C1', 'C'], Dm: ['C', 'D2'], CE: ['C'] };
+        function hienNangTu(hang) {
+            const ds = NANG_TU[hang] || [], sel = document.getElementById('nang_tu');
+            const dich = hang.replace('m', '');
+            sel.innerHTML = (ds.length > 1 ? '<option value="">-- Chọn --</option>' : '') + ds.map(n => `<option value="${n}">Nâng hạng ${n}-${dich}</option>`).join('');
+            document.getElementById('box_nang_tu').style.display = ds.length ? 'block' : 'none';
+            capNhatThieu(document.getElementById('step1'));
+        }
+
         function hienMoTaHang(hang) {
             const box = document.getElementById('mo_ta_hang');
             if (!box) return;
@@ -1839,6 +1910,7 @@
             box.style.display = HANG_NANG_HANG.includes(hang) ? 'block' : 'none';
             document.getElementById('nam_lai_xe_nop').required = HANG_NANG_HANG.includes(hang);
             hienMoTaHang(hang);
+            hienNangTu(hang);
         });
         // Tải lại trang, trình duyệt hay giữ nguyên lựa chọn cũ trong ô chọn
         // → hiện luôn mô tả cho khớp, đừng để ô mô tả trống trong khi đã chọn hạng.
@@ -1908,7 +1980,7 @@
 
         function chuyenManHinh(id) {
             // Ẩn tất cả container (dùng cả class hidden lẫn display:none để chắc chắn)
-            ['step1', 'step2', 'box-tracuu', 'step3', 'success-screen', 'view-screen'].forEach(s => {
+            ['box-chon', 'step1', 'step2', 'box-tracuu', 'step3', 'success-screen', 'view-screen'].forEach(s => {
                 const el = document.getElementById(s);
                 if (el) { el.classList.add('hidden'); el.style.display = 'none'; }
             });
@@ -2037,6 +2109,84 @@
         window.temp_hs_bosung = {};
 
         // ===== PAGE 1: Validate + chuyển sang Page 2 =====
+        // ===== NHẬN RA ẢNH CHỤP MÁY ẢNH NHẦM VÀO Ô "CHỤP MÀN HÌNH" =====
+        // Ảnh màn hình có nhiều ô 8×8 phẳng tuyệt đối; ảnh máy ảnh luôn có nhiễu.
+        // Đo trên kho thật (12/2026): màn hình 0,22–0,63 · thẻ thật chụp 0–0,01.
+        async function doAnhManHinh(file) {
+            try {
+                const bm = await _giaiMaAnh(file);
+                const W = bm.width || bm.naturalWidth, H = bm.height || bm.naturalHeight;
+                const k = Math.min(1, 1600 / Math.max(W, H)), w = Math.round(W * k), h = Math.round(H * k);
+                const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                const cx = cv.getContext('2d', { willReadFrequently: true });
+                cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(bm, 0, 0, w, h);
+                if (bm.close) { try { bm.close(); } catch (e) {} }
+                const px = cx.getImageData(0, 0, w, h).data;
+                let phang = 0, n = 0;
+                for (let y = 0; y + 8 <= h; y += 8) for (let x = 0; x + 8 <= w; x += 8) {
+                    let a = 255, b = 0;
+                    for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) {
+                        const o = ((y + j) * w + x + i) * 4, g = (px[o] * 77 + px[o + 1] * 150 + px[o + 2] * 29) >> 8;
+                        if (g < a) a = g; if (g > b) b = g;
+                    }
+                    n++; if (b - a <= 1) phang++;
+                }
+                phang = n ? phang / n : 0;
+                const loai = phang < 0.06 ? 'may_anh' : (phang < 0.15 || H / W < 1.5) ? 'nghi' : 'man_hinh';
+                return { loai, phang, tiLe: H / W };
+            } catch (e) { return { loai: 'nghi', phang: -1, tiLe: 0 }; }
+        }
+        const _O_MAN_HINH = /(vneid_main|vneid_sub|vnetraffic)$/;
+        function _goc(inp) { return inp.closest('#step1, #step2, #step3, #inline-xacnhan, #form-bo-sung') || document; }
+        function _demLai(inp) { capNhatThieu(_goc(inp)); if (inp.closest('#form-bo-sung')) bsDem(); }
+        function hopAnhSai(inp, chan, dungNut) {
+            const card = inp.closest('.upload-card'); let hop = card.nextElementSibling;
+            card.classList.toggle('anh-nghi', chan === false);
+            if (!hop || !hop.classList.contains('hop-sai')) { hop = document.createElement('div'); card.after(hop); }
+            if (chan === null) { hop.remove(); return; }
+            const cc = !/vnetraffic$/.test(inp.id), app = cc ? 'VNeID' : 'VNeTraffic', man = cc ? 'Căn cước điện tử' : 'Trang chủ';
+            hop.className = 'kt-hop hop-sai' + (chan ? '' : ' nghi');
+            hop.innerHTML = (chan
+                ? '<b>⛔ Đây là ảnh chụp bằng máy ảnh, không dùng được</b><br>' + (cc ? 'Không chụp thẻ cứng (in chữ CĂN CƯỚC CÔNG DÂN). ' : '') + 'Hãy mở ứng dụng <b>' + app + '</b>, vào màn hình <b>' + man + '</b> rồi <b>chụp màn hình</b>.'
+                : '<b>⚠ Ảnh này có vẻ không phải ảnh chụp màn hình ' + app + '</b><br>' + (cc ? 'Trung tâm không nhận ảnh thẻ cứng (in chữ CĂN CƯỚC CÔNG DÂN). ' : '') + 'Cần ảnh chụp màn hình <b>' + man + '</b> trong ứng dụng ' + app + '.') +
+                '<div class="kt-nut-hang"><button type="button" class="kt-nut" data-v="hd">Xem cách chụp</button><button type="button" class="kt-nut kt-phu" data-v="lai">Chọn ảnh khác</button>' +
+                (chan ? '' : '<button type="button" class="kt-nut kt-phu" data-v="dung">Ảnh đúng rồi, vẫn gửi</button>') + '</div>';
+            hop.onclick = e => {
+                const v = e.target.dataset && e.target.dataset.v; if (!v) return;
+                if (v === 'hd') moHuongDan(cc ? (/sub$/.test(inp.id) ? 'vneid_sub' : 'vneid_main') : 'vnt_home');
+                else if (v === 'lai') inp.click();
+                else { inp._canhBaoChua = false; hopAnhSai(inp, null); _demLai(inp); if (dungNut) dungNut(); }
+            };
+        }
+        document.addEventListener('change', async e => {
+            const inp = e.target;
+            if (inp.type !== 'file' || !_O_MAN_HINH.test(inp.id) || inp._boQua) return;
+            const ds = [...(inp.files || [])]; inp._canhBaoChua = false; inp._dangKiem = !!ds.length;
+            if (ds.length) hopAnhSai(inp, null);
+            _demLai(inp); if (!ds.length) return;
+            const kq = await Promise.all(ds.map(doAnhManHinh));
+            if (!inp.files || inp.files[0] !== ds[0] || inp.files.length !== ds.length) return;
+            inp._dangKiem = false;
+            if (kq.some(k => k.loai === 'may_anh')) {
+                inp._boQua = true; inp.value = ''; inp.dispatchEvent(new Event('change', { bubbles: true })); inp._boQua = false;
+                hopAnhSai(inp, true);
+            } else if (kq.some(k => k.loai === 'nghi')) { inp._canhBaoChua = true; hopAnhSai(inp, false); }
+            _demLai(inp);
+        });
+        // Máy đọc ảnh ở trung tâm báo "thẻ căn cước cứng" → quay lại Bước 1, đánh dấu đúng ô
+        function baoTheCung(data) {
+            const chu = data.loi_chi_tiet || '';
+            if (!/thẻ căn cước cứng/.test(chu)) return false;
+            chuyenManHinh('step1');
+            const btn = document.getElementById('btnSubmit'); btn.innerText = 'TIẾP TỤC → BƯỚC 2'; btn.disabled = false;
+            const ds = [['Ảnh 1', 'files_vneid_main'], ['Ảnh 2', 'files_vneid_sub']].filter(x => chu.includes(x[0])).map(x => document.getElementById(x[1]));
+            const tiep = () => { if (!ds.some(i => i._canhBaoChua)) chuyenSangPage2_TuOCR(data); };
+            ds.forEach(i => { i._canhBaoChua = true; hopAnhSai(i, false, tiep); });
+            capNhatThieu(document.getElementById('step1'));
+            if (ds[0]) ds[0].closest('.upload-card').scrollIntoView({ block: 'center' });
+            return true;
+        }
+
         async function nopPage1() {
             window._nop_moi = false; window._cap_nhat_anh_cu = false;   // phiên nộp mới
             if (diToiThieu(document.getElementById('step1'))) return;   // cuộn tới ô thiếu đầu tiên
@@ -2108,6 +2258,8 @@
                     sdt_nguoi_gioi_thieu: null,
                     nam_lai_xe:           document.getElementById('nam_lai_xe_nop').value     || null,
                     agent_username:       _agentUsername || null,
+                    // Hạng đang có để nâng lên; máy đọc được bằng thật thì theo bằng
+                    hang_gplx_da_co:      document.getElementById('nang_tu').value || null,
                 }).select();
                 if (error) throw error;
 
@@ -2150,6 +2302,7 @@
                     hienCanhBaoTrungHoSo(data);
                 } else if (st === 'LOI_OCR_VNEID') {
                     resolved = true; cleanup();
+                    if (baoTheCung(data)) return;
                     const loiCt = data.loi_chi_tiet || '';
                     const msg = "AI không đọc được VNeID" + (loiCt ? `\n\nChi tiết lỗi: ${loiCt}` : '') +
                                 "\n\nBạn muốn tiếp tục dù không xác định được (sẽ điền thủ công ở Bước 3)?";
@@ -2212,7 +2365,8 @@
                 cbOto.checked = true;
                 cbOto.disabled = true;
                 lblOto.style.background = '#fff8e1';
-                ghiChu.innerHTML = `⚠ Hạng <b>${hang}</b> là hạng nâng hạng — bắt buộc đã có bằng ô tô.`;
+                const tu = document.getElementById('nang_tu').value;
+                ghiChu.innerHTML = tu ? `⚠ Bạn đăng ký <b>nâng hạng ${tu}-${hang.replace('m','')}</b> — cần ảnh <b>bằng hạng ${tu}</b> đang có.` : `⚠ Hạng <b>${hang}</b> là hạng nâng hạng — bắt buộc đã có bằng ô tô.`;
             } else {
                 cbOto.disabled = false;
                 lblOto.style.background = '';
@@ -3120,7 +3274,7 @@
 
             // Đề xuất OCR lại đã nhận mà không có ô trên form → ghi kèm; rồi đánh dấu đã xem thẻ
             Object.keys(window._de_xuat_nhan || {}).forEach(c => { if (!(c in updateData)) updateData[c] = window._de_xuat_nhan[c]; });
-            if ((window.temp_hs_bosung || {}).ocr_lai) updateData.ocr_lai = { da_xem: true };
+            updateData.ocr_lai = { da_xem: true };   // dấu «đã lưu phần sửa»: máy trung tâm dựa vào đây để không bỏ sót
 
             const hs_id = (formDiv.querySelector ? formDiv.querySelector('#recordId') : document.getElementById('recordId'))?.value || document.getElementById('recordId').value;
             const { error } = await ghiInbox(hs_id, updateData);
@@ -3132,11 +3286,165 @@
             } else { alert("Lỗi ghi: " + error.message); btnFinal.disabled = false; }
         }
 
+        // ===== MÀN TRA CỨU: vừa xem vừa bổ sung trên cùng một chỗ =====
+        // Ô nào thiếu thì tô vàng (cùng kiểu ô bắt buộc ở Bước 1), ô nào có rồi thì có dấu ✓.
+        const BS_ANH = [
+            ['vneid_main', 'Căn cước điện tử — phần trên', 'vneid_main'],
+            ['vneid_sub', 'Căn cước điện tử — cuộn xuống', 'vneid_sub'],
+            ['vnetraffic', 'VNeTraffic — Trang chủ', 'vnt_home'],
+        ];
+        function bsDong(nhan, gt, o, batBuoc) {
+            const thieu = batBuoc && !gt;
+            return `<div class="bs-dong${thieu ? ' thieu' : ''}">
+                <div class="bs-dong-dau"><div><div class="bs-k">${nhan}</div><div class="bs-v">${gt ? _esc(gt) : (thieu ? 'Chưa có — xin điền' : 'Chưa có')}</div></div>
+                ${thieu ? '' : `<button type="button" class="kt-nut kt-phu" onclick="this.closest('.bs-dong').classList.toggle('mo')">${gt ? 'Sửa' : 'Điền'}</button>`}</div>
+                <div class="bs-o">${o}</div></div>`;
+        }
+        function bsTheBang(nhom, ten) {
+            return `<div class="bs-bang" id="bs_bang_${nhom}"><div class="bs-dong-dau"><div><div class="bs-v">${ten}</div><div class="bs-nhan"></div></div>
+                <button type="button" class="kt-nut kt-phu" onclick="this.closest('.bs-bang').classList.toggle('mo')">Gửi ảnh</button></div>
+                <div class="bs-o">${dungKhoiGplx(nhom, 'bs_files_', false)}</div></div>`;
+        }
+        function dungKetQuaTraCuu(hs) {
+            const i = hs, v = x => _esc(x || '');
+            const oChu = (id, gt, ph) => `<input id="${id}" class="form-control" value="${v(gt)}" placeholder="${ph || ''}">`;
+            const oDc = (id, gt) => oChu(id, gt, 'Phường/xã, tỉnh/thành phố') + `<button type="button" class="dc-btn-nho" onclick="dcOpenPicker('${id}')">📍 Chọn theo đơn vị hành chính mới</button>`;
+            const lich = `<div class="table-responsive"><table class="schedule-table">
+                                        <thead><tr><th>Ca \\ Thứ</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>CN</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><b>Sáng</b></td>${['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<td><input type="checkbox" class="cb-bs-schedule" value="${t}-Sáng" ${(i.gio_hoc_thuc_hanh||'').includes(t+'-Sáng')?'checked':''}></td>`).join('')}</tr>
+                                            <tr><td><b>Chiều</b></td>${['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<td><input type="checkbox" class="cb-bs-schedule" value="${t}-Chiều" ${(i.gio_hoc_thuc_hanh||'').includes(t+'-Chiều')?'checked':''}></td>`).join('')}</tr>
+                                            <tr><td><b>Tối</b></td>${['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<td><input type="checkbox" class="cb-bs-schedule" value="${t}-Tối" ${(i.gio_hoc_thuc_hanh||'').includes(t+'-Tối')?'checked':''}></td>`).join('')}</tr>
+                                        </tbody>
+                                    </table></div><input id="bs_gio_hoc_khac" class="form-control" placeholder="Ghi chú thêm về lịch học...">`;
+            return `
+                <div class="bs-khung" id="bs-khung">
+                    <div class="bs-dau"><b>[ HỒ SƠ — ${v(hs.hang_dk)} ]</b><span>${v(i.trang_thai_ho_so) || 'ĐÃ TIẾP NHẬN'}</span></div>
+                    <div class="bs-than">
+                        <div class="bs-ten">${v(i.ho_va_ten).toUpperCase()}</div>
+                        <div class="progress-bar-container bs-tien">
+                            <div class="progress-step"><div class="progress-circle done">✓</div><span class="progress-label done">Đã nộp</span></div>
+                            <div class="progress-line done"></div>
+                            <div class="progress-step"><div class="progress-circle" id="bs-moc-2">2</div><span class="progress-label">Đủ giấy tờ</span></div>
+                            <div class="progress-line"></div>
+                            <div class="progress-step"><div class="progress-circle ${i.khoa_dk ? 'done' : ''}">${i.khoa_dk ? '✓' : '3'}</div><span class="progress-label ${i.khoa_dk ? 'done' : ''}">Khóa <span id="v_khoa_dk_inline">${v(i.khoa_dk) || (hs.local_hoc_vien_id ? '⏳' : '—')}</span></span></div>
+                        </div>
+                        <div class="bs-tong" id="bs-tong"></div>
+                        <div id="form-bo-sung">
+                            <div id="bs-cho" class="note" style="display:none;margin:0 0 12px;"></div>
+                            <div id="bs-de-xuat"></div>
+                            <div class="khoi khoi-anh bs-khoi">
+                                <div class="section-title">I. Giấy Tờ</div>
+                                <div class="upload-grid">${BS_ANH.map(([ma, ten, hd]) => `
+                                    <div class="upload-card" id="bs_card_${ma}" data-ma="${ma}">
+                                        <button type="button" class="upload-help-btn" onclick="event.stopPropagation();moHuongDan('${hd}')" title="Xem hướng dẫn">?</button>
+                                        <div class="bs-nhan"></div>
+                                        <div class="title">${ten}</div>
+                                        <div class="subtitle"></div>
+                                        <input type="file" id="bs_files_${ma}" accept="image/*" multiple>
+                                    </div>`).join('')}
+                                </div>
+                                ${bsTheBang('oto', 'Bằng lái ô tô (hạng cao nhất)')}
+                                ${hs.hang_dk === 'A1m' ? '' : bsTheBang('moto', 'Bằng lái mô tô')}
+                                <input type="file" id="bs_files_cccd" class="hidden"><input type="file" id="bs_files_chan_dung" class="hidden">
+                            </div>
+                            <div class="section-title">II. Thông Tin Của Bạn</div>
+                            <div class="bs-ds">
+                                ${bsDong('Số điện thoại', i.sdt, oChu('bs_sdt', i.sdt, 'VD: 09...'), 1)}
+                                ${bsDong('Nơi thường trú', i.noi_thuong_tru, oDc('bs_thuongtru', i.noi_thuong_tru), 1)}
+                                ${bsDong('Nơi ở hiện tại', i.noi_o_hien_tai, oDc('bs_noio', i.noi_o_hien_tai), 1)}
+                                ${bsDong('Nghề nghiệp', i.nghe_nghiep, `<select id="bs_nghe" class="form-control" style="margin-top:5px;" onchange="var ô=document.getElementById('bs_nghe_khac');ô.style.display=this.value==='Khác'?'block':'none';">
+                                        <option value="">-- Giữ nguyên (${i.nghe_nghiep||'Chưa có'}) --</option>
+                                        <option value="Công nhân">Công nhân</option>
+                                        <option value="Học sinh/Sinh viên">Học sinh/Sinh viên</option>
+                                        <option value="Nhân viên văn phòng">Nhân viên văn phòng</option>
+                                        <option value="Kinh doanh tự do">Kinh doanh tự do</option>
+                                        <option value="Lái xe">Lái xe</option>
+                                        <option value="Nông nghiệp">Nông nghiệp</option>
+                                        <option value="Khác">Khác...</option>
+                                    </select>
+                                    <input id="bs_nghe_khac" class="form-control" placeholder="Nhập nghề nghiệp..." style="display:none;margin-top:6px;">`)}
+                                ${bsDong('Trình độ học lực', i.hoc_luc, `<select id="bs_hocluc" class="form-control" style="margin-top:5px;">
+                                        <option value="">-- Giữ nguyên (${i.hoc_luc||'THPT'}) --</option>
+                                        <option value="THCS">THCS</option>
+                                        <option value="THPT">THPT</option>
+                                        <option value="Trung cấp">Trung cấp</option>
+                                        <option value="Cao đẳng">Cao đẳng</option>
+                                        <option value="Đại học">Đại học</option>
+                                    </select>`)}
+                                ${bsDong('Nơi làm việc', i.noi_lam_viec, oChu('bs_noilam', i.noi_lam_viec))}
+                                ${bsDong('Lịch học thực hành', i.gio_hoc_thuc_hanh, lich)}
+                            </div>
+                            <div class="section-title">III. Người Thân Để Liên Hệ</div>
+                            <div class="bs-ds">
+                                ${bsDong('Họ tên người thân', i.nguoi_lien_he_ten, oChu('bs_lh_ten', i.nguoi_lien_he_ten, 'VD: Nguyễn Văn A'), 1)}
+                                ${bsDong('SĐT người thân', i.nguoi_lien_he_sdt, oChu('bs_lh_sdt', i.nguoi_lien_he_sdt, 'VD: 09...'), 1)}
+                                ${bsDong('Địa chỉ người thân', i.nguoi_lien_he_dia_chi, oDc('bs_lh_dc', i.nguoi_lien_he_dia_chi), 1)}
+                            </div>
+                            <details class="bs-het"><summary>Xem các thông tin khác trong hồ sơ</summary>
+                                ${[['Số căn cước', i.so_cccd], ['Ngày sinh', i.ngay_sinh], ['Giới tính', i.gioi_tinh], ['Dân tộc', i.dan_toc], ['Quê quán', i.que_quan], ['Bằng lái đã có', i.hang_gplx_da_co], ['Thâm niên lái xe an toàn', i.nam_lai_xe ? i.nam_lai_xe + ' năm' : '']].map(([k, g]) => `<div class="bs-dong"><div class="bs-k">${k}</div><div class="bs-v">${v(g) || '—'}</div></div>`).join('')}
+                                <div class="note" style="margin:12px 0 0;">Các mục này đọc từ giấy tờ. Nếu sai, hãy gửi lại ảnh đúng ở phần I hoặc gọi giáo viên.</div>
+                            </details>
+                            <div class="thanh-bs" id="bs-thanh"><span class="tt-chu"></span><button type="button" class="tt-di" onclick="bsDiToi()">Đi tới</button></div>
+                            <button id="btn-luu-bosung" class="btn-main" style="margin-top:12px;" onclick="luuBoSung()">LƯU BỔ SUNG</button>
+                            <button type="button" class="bs-khac" onclick="document.getElementById('o_hang_tracuu').style.display='block';document.getElementById('o_hang_tracuu').scrollIntoView({block:'center'})">Tôi còn hồ sơ hạng khác</button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+        // Dán nhãn từng ô ảnh theo tóm tắt máy tính gửi lên (không có tóm tắt thì không khẳng định thiếu)
+        function bsTrangThaiAnh(tt) {
+            if (typeof tt === 'string') { try { tt = JSON.parse(tt); } catch (e) { tt = null; } }
+            const thieu = new Set(((tt && tt.thieu) || []).map(t => t.ma)), nhom = (tt && tt.nhom) || {};
+            document.querySelectorAll('#form-bo-sung .upload-card[data-ma]').forEach(c => {
+                const th = thieu.has(c.dataset.ma);
+                c.classList.toggle('o-thieu', th); c.classList.toggle('bs-co', !!tt && !th);
+                c.querySelector('.bs-nhan').textContent = th ? 'CÒN THIẾU' : tt ? '✓ ĐÃ CÓ' : '';
+                c.querySelector('.subtitle').textContent = th ? 'Bấm vào đây để chọn ảnh' : 'Bấm nếu muốn gửi ảnh khác';
+            });
+            ['oto', 'moto'].forEach(n => {
+                const c = document.getElementById('bs_bang_' + n); if (!c) return;
+                const t = ((tt && tt.thieu) || []).filter(x => x.ma.startsWith('gplx_' + n)), co = nhom[n] && nhom[n].so_anh_cu > 0;
+                c.classList.toggle('thieu', !!t.length); c.classList.toggle('mo', !!t.length); c.classList.toggle('bs-co', !t.length && !!co);
+                c.querySelector('.bs-nhan').textContent = t.length ? 'CÒN THIẾU: ' + t[0].nhan : co ? '✓ ĐÃ CÓ' : 'Chưa gửi — không có thì bỏ qua';
+                c.querySelector('.kt-nut').textContent = co ? 'Gửi ảnh khác' : 'Gửi ảnh';
+            });
+            // phần vừa lưu xong không còn là "thiếu"
+            document.querySelectorAll('#form-bo-sung .bs-dong.thieu.xong').forEach(d => { d.classList.remove('thieu', 'xong'); d.classList.add('mo'); d.querySelector('.bs-v').textContent = d.querySelector('input').value; });
+            bsDem();
+        }
+        function bsConThieu() {
+            const f = document.getElementById('form-bo-sung'); if (!f) return [];
+            return [...f.querySelectorAll('.upload-card.o-thieu[data-ma]')].filter(c => { const x = c.querySelector('input'); return !x.files.length || x._canhBaoChua; })
+                .concat([...f.querySelectorAll('.bs-bang.thieu')].filter(c => ![...c.querySelectorAll('input[type=file]')].some(x => x.files.length)))
+                .concat([...f.querySelectorAll('.bs-dong.thieu')].filter(d => { const x = d.querySelector('input'); const trong = !x.value.trim(); d.classList.toggle('xong', !trong); return trong; }));
+        }
+        function bsDem() {
+            const ds = bsConThieu(), a = ds.filter(x => !x.classList.contains('bs-dong')).length, t = ds.length - a;
+            const bar = document.getElementById('bs-thanh'), tong = document.getElementById('bs-tong'), moc = document.getElementById('bs-moc-2');
+            if (!bar) return;
+            const moi = [...document.querySelectorAll('#form-bo-sung input[type=file]')].reduce((n, x) => n + x.files.length, 0);
+            document.querySelectorAll('#form-bo-sung .upload-card[data-ma]').forEach(c => {
+                const x = c.querySelector('input'), co = x.files.length && !x._canhBaoChua, n = c.querySelector('.bs-nhan');
+                if (co) { if (!n.dataset.cu) n.dataset.cu = n.textContent || ' '; n.textContent = '✓ ĐÃ CHỌN — CHƯA GỬI'; }
+                else if (n.dataset.cu) { if (n.textContent.includes('CHƯA GỬI')) n.textContent = n.dataset.cu.trim(); delete n.dataset.cu; }
+            });
+            document.querySelectorAll('#form-bo-sung .bs-dong.thieu').forEach(d => { d.querySelector('.bs-v').textContent = d.classList.contains('xong') ? 'Đã điền — chưa gửi' : 'Chưa có — xin điền'; });
+            const choGui = moi || document.querySelector('#form-bo-sung .bs-dong.thieu.xong');
+            const chu = [a ? a + ' ảnh' : '', t ? t + ' thông tin' : ''].filter(Boolean).join(' và ');
+            bar.classList.toggle('du', !ds.length);
+            bar.querySelector('.tt-chu').textContent = (ds.length ? 'Còn thiếu ' + chu : choGui ? 'Đã điền đủ' : '✓ Đã đủ giấy tờ và thông tin') + (choGui ? ' — bấm LƯU BỔ SUNG để gửi' : '');
+            tong.className = 'bs-tong' + (ds.length ? '' : ' du');
+            tong.innerHTML = ds.length ? `<b>Hồ sơ còn thiếu ${chu}</b>Ô <mark>màu vàng</mark> bên dưới là chỗ còn thiếu. Gửi được phần nào thì bấm LƯU phần đó.` : choGui ? '<b>Đã điền đủ, còn một bước</b>Bấm nút <b style="display:inline;font-size:inherit">LƯU BỔ SUNG</b> ở cuối trang để gửi đi.' : '<b>✓ Hồ sơ đã đủ</b>Bạn không cần gửi thêm gì. Muốn đổi thông tin thì bấm Sửa ở mục đó.';
+            moc.className = 'progress-circle ' + (ds.length || choGui ? 'active' : 'done'); moc.textContent = ds.length || choGui ? '2' : '✓';
+        }
+        function bsDiToi() { const x = bsConThieu()[0]; if (x) { x.scrollIntoView({ block: 'center' }); const o = x.classList.contains('bs-dong') && x.querySelector('input'); if (o) o.focus({ preventScroll: true }); } }
+
         async function traCuuThuCong() {
             const cccd = document.getElementById('cccd_tracuu_input').value.replace(/\s/g,'').trim();
             const dob  = document.getElementById('ngaysinh_tracuu_input').value.replace(/\s/g,'').trim();
             const hang = document.getElementById('hang_tracuu_input').value;
-            if(!cccd || !hang) return alert("Vui lòng nhập CCCD và chọn hạng!");
+            if(!cccd) return alert("Vui lòng nhập số căn cước!");
             if(!dob) return alert("Vui lòng nhập ngày sinh (dd/mm/yyyy) để xác minh chủ hồ sơ!");
 
             document.getElementById('btn-tracuu').innerText = "ĐANG TÌM...";
@@ -3157,7 +3465,9 @@
                 const hs = kq.found ? kq.ho_so : null;
 
                 if(!hs) {
-                    alert("Không tìm thấy hồ sơ khớp CCCD và ngày sinh!\nCCCD: " + cccd + "\nHạng: " + hang + "\n(Nếu hồ sơ đã hoàn tất quá 30 ngày sẽ không còn trong inbox — vui lòng liên hệ trung tâm.)");
+                    document.getElementById('ket-qua-tracuu').innerHTML = '';
+                    document.getElementById('o_hang_tracuu').style.display = 'block';
+                    alert("Không tìm thấy hồ sơ khớp CCCD và ngày sinh!\nCCCD: " + cccd + (hang ? "\nHạng: " + hang : "") + "\n(Nếu hồ sơ đã hoàn tất quá 30 ngày sẽ không còn trong inbox — vui lòng liên hệ trung tâm.)");
                     return;
                 }
 
@@ -3205,260 +3515,10 @@
                     }, 2000);
                 }
 
-                document.getElementById('ket-qua-tracuu').innerHTML = `
-                    <div style="border:1px solid #14171a;margin-top:24px;background:#fff;">
-
-                        <div style="background:#14171a;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                            <span style="font-family:var(--font-mono);font-size:18px;font-weight:bold;color:#fff;letter-spacing:1px;">
-                                [ HỒ SƠ — ${hs.hang_dk} ]
-                            </span>
-                            <span style="font-family:var(--font-mono);font-size:13px;padding:4px 12px;border:1px solid;
-                                color:${i.trang_thai_ho_so==='Đang học'?'#5ec8e8':i.trang_thai_ho_so==='Tốt nghiệp'?'#b9bec4':'#fff'};
-                                border-color:${i.trang_thai_ho_so==='Đang học'?'#5ec8e8':i.trang_thai_ho_so==='Tốt nghiệp'?'#b9bec4':'#5b6167'};">
-                                ${i.trang_thai_ho_so || 'ĐÃ TIẾP NHẬN'}
-                            </span>
-                        </div>
-
-                        <div style="padding:20px;background:#fff;">
-
-                            <div style="font-family:var(--font-mono);font-size:11px;color:#999;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
-                                I. Thông tin cá nhân
-                            </div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #e4e4de;">
-                                ${[
-                                    ['Họ và tên', (i.ho_va_ten||hs.ho_ten||'—').toUpperCase()],
-                                    ['Số CCCD', i.so_cccd||i.so_cccd_goc||'—'],
-                                    ['Ngày sinh', i.ngay_sinh||'—'],
-                                    ['Giới tính', i.gioi_tinh||'—'],
-                                    ['SĐT', i.sdt||hs.sdt||'—'],
-                                    ['Dân tộc', i.dan_toc||'—'],
-                                ].map(([k,v],idx)=>`
-                                    <div style="padding:10px 14px;border-bottom:1px solid #eee;${idx%2===0?'border-right:1px solid #eee;':''}">
-                                        <div style="font-size:11px;color:#999;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">${k}</div>
-                                        <div style="font-size:14px;font-family:var(--font-mono);margin-top:3px;font-weight:bold;">${v}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-
-                            <div style="border:1px solid #eee;border-top:none;">
-                                ${[
-                                    ['Quê quán', i.que_quan||'—'],
-                                    ['Hộ khẩu thường trú', i.noi_thuong_tru||'—'],
-                                    ['Nơi ở hiện tại', i.noi_o_hien_tai||'—'],
-                                ].map(([k,v])=>`
-                                    <div style="padding:10px 14px;border-bottom:1px solid #eee;">
-                                        <div style="font-size:11px;color:#999;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">${k}</div>
-                                        <div style="font-size:14px;font-family:var(--font-mono);margin-top:3px;">${v}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-
-                            <div style="font-family:var(--font-mono);font-size:11px;color:#999;text-transform:uppercase;letter-spacing:2px;margin:20px 0 12px;">
-                                II. Thông tin đăng ký
-                            </div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #e4e4de;">
-                                ${[
-                                    ['Hạng đào tạo', hs.hang_dk||'—'],
-                                    ['Khóa dự kiến', i.khoa_dk || (!hs.khoa_dk && hs.local_hoc_vien_id ? '⏳ Đang cập nhật...' : '—')],
-                                    ['Bằng lái đã có', i.hang_gplx_da_co||'—'],
-                                    ['Trình độ', i.hoc_luc||'—'],
-                                    ['Nghề nghiệp', i.nghe_nghiep||'—'],
-                                    ['Nơi làm việc', i.noi_lam_viec||'—'],
-                                ].map(([k,v],idx)=>`
-                                    <div style="padding:10px 14px;border-bottom:1px solid #eee;${idx%2===0?'border-right:1px solid #eee;':''}">
-                                        <div style="font-size:11px;color:#999;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">${k}</div>
-                                        <div id="${k==='Khóa dự kiến'?'v_khoa_dk_inline':''}" style="font-size:14px;font-family:var(--font-mono);margin-top:3px;${k==='Hạng đào tạo'?'font-weight:bold;color:#0781A7;':''}">${v}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                            <div style="border:1px solid #eee;border-top:none;padding:10px 14px;">
-                                <div style="font-size:11px;color:#999;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Lịch học thực hành</div>
-                                <div style="font-size:14px;font-family:var(--font-mono);margin-top:3px;">${i.gio_hoc_thuc_hanh||'—'}</div>
-                            </div>
-                            ${['D1','D2','Dm','CE','Cm'].includes(hs.hang_dk) ? `
-                            <div style="border:1px solid #eee;border-top:none;padding:10px 14px;background:#fff8e1;">
-                                <div style="font-size:11px;color:#999;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Thâm niên lái xe an toàn</div>
-                                <div style="font-size:14px;font-family:var(--font-mono);margin-top:3px;font-weight:bold;color:#e65100;">${i.nam_lai_xe ? i.nam_lai_xe + ' năm' : '—'}</div>
-                            </div>` : ''}
-
-                            <div style="font-family:var(--font-mono);font-size:11px;color:#999;text-transform:uppercase;letter-spacing:2px;margin:20px 0 12px;">
-                                III. Liên hệ khẩn cấp
-                            </div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #e4e4de;">
-                                ${[
-                                    ['Họ tên', i.nguoi_lien_he_ten||'—'],
-                                    ['SĐT', i.nguoi_lien_he_sdt||'—'],
-                                ].map(([k,v],idx)=>`
-                                    <div style="padding:10px 14px;${idx%2===0?'border-right:1px solid #eee;':''}">
-                                        <div style="font-size:11px;color:#999;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">${k}</div>
-                                        <div style="font-size:14px;font-family:var(--font-mono);margin-top:3px;">${v}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                            <div style="border:1px solid #eee;border-top:none;padding:10px 14px;">
-                                <div style="font-size:11px;color:#999;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Địa chỉ</div>
-                                <div style="font-size:14px;font-family:var(--font-mono);margin-top:3px;">${i.nguoi_lien_he_dia_chi||'—'}</div>
-                            </div>
-
-                        </div>
-
-                        <div style="padding:0 20px 20px;background:#fff;">
-                            <button onclick="document.getElementById('form-bo-sung').style.display='block';this.style.display='none'"
-                                style="width:100%;padding:14px;background:#fff;color:#14171a;border:1px solid #14171a;font-family:var(--font-mono);font-size:14px;font-weight:bold;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:0.15s;"
-                                onmouseover="this.style.background='#0781A7';this.style.color='#fff';this.style.borderColor='#0781A7'"
-                                onmouseout="this.style.background='#fff';this.style.color='#14171a';this.style.borderColor='#14171a'">
-                                ✏ BỔ SUNG / CHỈNH SỬA THÔNG TIN
-                            </button>
-                        </div>
-
-                        <div id="form-bo-sung" style="display:none;border-top:1px solid #14171a;padding:20px;background:#f7f7f4;">
-                            <div id="bs-cho" class="note" style="display:none;"></div>
-                            <div id="bs-de-xuat"></div>
-                            <div style="font-family:var(--font-mono);font-size:11px;color:#999;text-transform:uppercase;letter-spacing:2px;margin-bottom:15px;">
-                                Chỉ điền ô cần bổ sung — để trống = giữ nguyên cũ
-                            </div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
-                                <div><label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">SĐT cá nhân:</label>
-                                    <input id="bs_sdt" class="form-control" style="margin-top:5px;" placeholder="${i.sdt||hs.sdt||'Chưa có'}"></div>
-                                <div><label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Nghề nghiệp:</label>
-                                    <select id="bs_nghe" class="form-control" style="margin-top:5px;" onchange="var ô=document.getElementById('bs_nghe_khac');ô.style.display=this.value==='Khác'?'block':'none';">
-                                        <option value="">-- Giữ nguyên (${i.nghe_nghiep||'Chưa có'}) --</option>
-                                        <option value="Công nhân">Công nhân</option>
-                                        <option value="Học sinh/Sinh viên">Học sinh/Sinh viên</option>
-                                        <option value="Nhân viên văn phòng">Nhân viên văn phòng</option>
-                                        <option value="Kinh doanh tự do">Kinh doanh tự do</option>
-                                        <option value="Lái xe">Lái xe</option>
-                                        <option value="Nông nghiệp">Nông nghiệp</option>
-                                        <option value="Khác">Khác...</option>
-                                    </select>
-                                    <input id="bs_nghe_khac" class="form-control" placeholder="Nhập nghề nghiệp..." style="display:none;margin-top:6px;"></div>
-                                <div><label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Nơi làm việc:</label>
-                                    <input id="bs_noilam" class="form-control" style="margin-top:5px;" placeholder="${i.noi_lam_viec||'Chưa có'}"></div>
-                                <div><label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Trình độ học lực:</label>
-                                    <select id="bs_hocluc" class="form-control" style="margin-top:5px;">
-                                        <option value="">-- Giữ nguyên (${i.hoc_luc||'THPT'}) --</option>
-                                        <option value="THCS">THCS</option>
-                                        <option value="THPT">THPT</option>
-                                        <option value="Trung cấp">Trung cấp</option>
-                                        <option value="Cao đẳng">Cao đẳng</option>
-                                        <option value="Đại học">Đại học</option>
-                                    </select></div>
-                            </div>
-                            <div style="margin-top:12px;">
-                                <label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Nơi thường trú:</label>
-                                <input id="bs_thuongtru" class="form-control" style="margin-top:5px;" placeholder="${i.noi_thuong_tru||'Chưa có'}">
-                                <button type="button" class="dc-btn-nho" onclick="dcOpenPicker('bs_thuongtru')">📍 Chọn lại theo đơn vị hành chính mới</button>
-                            </div>
-                            <div style="margin-top:12px;">
-                                <label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Nơi ở hiện tại:</label>
-                                <input id="bs_noio" class="form-control" style="margin-top:5px;" placeholder="${i.noi_o_hien_tai||'Chưa có'}">
-                                <button type="button" class="dc-btn-nho" onclick="dcOpenPicker('bs_noio')">📍 Chọn lại theo đơn vị hành chính mới</button>
-                            </div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:12px;">
-                                <div><label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Họ tên người thân:</label>
-                                    <input id="bs_lh_ten" class="form-control" style="margin-top:5px;" placeholder="${i.nguoi_lien_he_ten||'Chưa có'}"></div>
-                                <div><label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">SĐT người thân:</label>
-                                    <input id="bs_lh_sdt" class="form-control" style="margin-top:5px;" placeholder="${i.nguoi_lien_he_sdt||'Chưa có'}"></div>
-                            </div>
-                            <div style="margin-top:12px;">
-                                <label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Địa chỉ người thân:</label>
-                                <div class="dc-input-wrapper" style="margin-top:5px;">
-                                    <input type="text" id="bs_lh_dc" class="form-control" readonly
-                                           value="${i.nguoi_lien_he_dia_chi||''}"
-                                           placeholder="📍 Bấm để chọn địa chỉ..."
-                                           onclick="dcOpenPicker('bs_lh_dc')"
-                                           style="flex:1;cursor:pointer;">
-                                    <button type="button" class="dc-btn-pick" onclick="dcOpenPicker('bs_lh_dc')">📍</button>
-                                </div>
-                            </div>
-                            <div style="margin-top:15px;">
-                                <label style="font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;">Lịch học thực hành:</label>
-                                <div style="overflow-x:auto;margin-top:8px;border:1px solid #e4e4de;">
-                                    <table class="schedule-table">
-                                        <thead><tr><th>Ca \\ Thứ</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>CN</th></tr></thead>
-                                        <tbody>
-                                            <tr><td><b>Sáng</b></td>${['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<td><input type="checkbox" class="cb-bs-schedule" value="${t}-Sáng" ${(i.gio_hoc_thuc_hanh||'').includes(t+'-Sáng')?'checked':''}></td>`).join('')}</tr>
-                                            <tr><td><b>Chiều</b></td>${['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<td><input type="checkbox" class="cb-bs-schedule" value="${t}-Chiều" ${(i.gio_hoc_thuc_hanh||'').includes(t+'-Chiều')?'checked':''}></td>`).join('')}</tr>
-                                            <tr><td><b>Tối</b></td>${['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<td><input type="checkbox" class="cb-bs-schedule" value="${t}-Tối" ${(i.gio_hoc_thuc_hanh||'').includes(t+'-Tối')?'checked':''}></td>`).join('')}</tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <input id="bs_gio_hoc_khac" class="form-control" placeholder="Ghi chú thêm về lịch học..." style="margin-top:8px;">
-                            </div>
-                            <div class="khoi khoi-anh" style="margin-top:20px;">
-                                <div style="font-family:var(--font-mono);font-size:11px;color:#4b5158;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px;">
-                                    IV. Upload lại ảnh giấy tờ (nếu thiếu)
-                                </div>
-                                <div style="font-size:11px;color:#888;margin-bottom:12px;">Chỉ chọn ô nào cần bổ sung — ô bỏ trống sẽ giữ nguyên ảnh cũ.</div>
-
-                                <!-- VNeID — 2 ảnh tách riêng -->
-                                <div style="font-family:var(--font-mono);font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">VNeID (Căn cước điện tử)</div>
-                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
-                                    <div class="upload-card" id="bs_card_vneid_main" style="padding:14px;border:1px dashed #888;position:relative;cursor:pointer;">
-                                        <div style="font-weight:bold;font-size:12px;font-family:var(--font-mono);">[+] Căn cước điện tử — phần trên</div>
-                                        <div style="font-size:11px;color:#888;">Ảnh, số định danh, họ tên</div>
-                                        <input type="file" id="bs_files_vneid_main" accept="image/*" multiple style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;"
-                                            onchange="bsMarkCard(this,'bs_card_vneid_main')">
-                                        <div class="bs-status" style="font-size:11px;font-weight:bold;margin-top:6px;color:#009faa;"></div>
-                                    </div>
-                                    <div class="upload-card" id="bs_card_vneid_sub" style="padding:14px;border:1px dashed #888;position:relative;cursor:pointer;">
-                                        <div style="font-weight:bold;font-size:12px;font-family:var(--font-mono);">[+] Căn cước điện tử — cuộn xuống</div>
-                                        <div style="font-size:11px;color:#888;">Ngày cấp, SĐT, CMND cũ</div>
-                                        <input type="file" id="bs_files_vneid_sub" accept="image/*" multiple style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;"
-                                            onchange="bsMarkCard(this,'bs_card_vneid_sub')">
-                                        <div class="bs-status" style="font-size:11px;font-weight:bold;margin-top:6px;color:#009faa;"></div>
-                                    </div>
-                                </div>
-
-                                <!-- VNeTraffic -->
-                                <div style="font-family:var(--font-mono);font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">VNeTraffic</div>
-                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
-                                    <div class="upload-card" id="bs_card_vnetraffic" style="padding:14px;border:1px dashed #888;position:relative;cursor:pointer;">
-                                        <div style="font-weight:bold;font-size:12px;font-family:var(--font-mono);">[+] VNeTraffic — Trang chủ</div>
-                                        <div style="font-size:11px;color:#888;">Ảnh trang chủ app VNeTraffic (bắt buộc)</div>
-                                        <input type="file" id="bs_files_vnetraffic" accept="image/*" multiple style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;"
-                                            onchange="bsMarkCard(this,'bs_card_vnetraffic')">
-                                        <div class="bs-status" style="font-size:11px;font-weight:bold;margin-top:6px;color:#009faa;"></div>
-                                    </div>
-                                    <div></div>
-                                </div>
-
-                                <!-- GPLX đã có — mô tô / ô tô: VNeTraffic hoặc bằng thật 2 mặt -->
-                                <div style="font-family:var(--font-mono);font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">GPLX đã có (nếu có)</div>
-                                <div style="margin-bottom:6px;font-size:12px;color:#6b7280;">Bằng mô tô</div>
-                                ${dungKhoiGplx('moto', 'bs_files_', false)}
-                                <div style="margin-bottom:6px;font-size:12px;color:#6b7280;">Bằng ô tô (hạng cao nhất)</div>
-                                ${dungKhoiGplx('oto', 'bs_files_', false)}
-
-                                <!-- CCCD + Chân dung -->
-                                <div style="font-family:var(--font-mono);font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Giấy tờ khác</div>
-                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                                    <div class="upload-card" id="bs_card_cccd" style="padding:14px;border:1px dashed #888;position:relative;cursor:pointer;">
-                                        <div style="font-weight:bold;font-size:12px;font-family:var(--font-mono);">[+] CCCD vật lý</div>
-                                        <div style="font-size:11px;color:#888;">Chụp thẻ — mặt trước + sau</div>
-                                        <input type="file" id="bs_files_cccd" accept="image/*" multiple style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;"
-                                            onchange="bsMarkCard(this,'bs_card_cccd')">
-                                        <div class="bs-status" style="font-size:11px;font-weight:bold;margin-top:6px;color:#009faa;"></div>
-                                    </div>
-                                    <div class="upload-card" id="bs_card_chan_dung" style="padding:14px;border:1px dashed #888;position:relative;cursor:pointer;">
-                                        <div style="font-weight:bold;font-size:12px;font-family:var(--font-mono);">[+] Chân dung</div>
-                                        <div style="font-size:11px;color:#888;">Ảnh 3×4 nền trắng/xanh</div>
-                                        <input type="file" id="bs_files_chan_dung" accept="image/*" multiple style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;"
-                                            onchange="bsMarkCard(this,'bs_card_chan_dung')">
-                                        <div class="bs-status" style="font-size:11px;font-weight:bold;margin-top:6px;color:#009faa;"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <button id="btn-luu-bosung" onclick="luuBoSung()"
-                                style="width:100%;padding:14px;background:#14171a;color:#fff;border:1px solid #14171a;font-family:var(--font-mono);font-size:15px;font-weight:bold;cursor:pointer;text-transform:uppercase;letter-spacing:2px;margin-top:20px;transition:0.15s;"
-                                onmouseover="this.style.background='#0781A7';this.style.borderColor='#0781A7'"
-                                onmouseout="this.style.background='#14171a';this.style.borderColor='#14171a'">
-                                LƯU BỔ SUNG
-                            </button>
-                        </div>
-
-                    </div>
-                `;
+                document.getElementById('ket-qua-tracuu').innerHTML = dungKetQuaTraCuu(hs);
+                const fbs0 = document.getElementById('form-bo-sung');
+                bsTrangThaiAnh(hs.anh_tom_tat);
+                fbs0.addEventListener('input', bsDem); fbs0.addEventListener('change', bsDem);
 
                 // Ô ảnh có xem trước + thẻ kết quả đọc lại ảnh (nếu lần trước còn đề xuất chưa xem)
                 const fbs = document.getElementById('form-bo-sung');
@@ -3467,16 +3527,17 @@
                 try { hienDeXuatAnh(fbs.querySelector('.khoi-anh'), hs.anh_tom_tat); } catch (e) { console.warn('Đề xuất ảnh lỗi', e); }
                 window._de_xuat_nhan = {};
                 const theBS = dungTheDeXuat(document, hs, O_FORM_BOSUNG);
+                setTimeout(() => document.getElementById('bs-khung').scrollIntoView({ block: 'start' }), 60);
                 if (theBS) {
                     document.getElementById('bs-de-xuat').appendChild(theBS);
                     fbs.style.display = 'block';
-                    if (fbs.previousElementSibling) fbs.previousElementSibling.style.display = 'none';
+                    
                 }
 
             } catch(e) {
                 alert("Lỗi: " + e.message);
             } finally {
-                document.getElementById('btn-tracuu').innerText = "TÌM KIẾM DỮ LIỆU";
+                document.getElementById('btn-tracuu').innerText = "XEM HỒ SƠ CỦA TÔI";
                 document.getElementById('btn-tracuu').disabled = false;
             }
         }
@@ -3590,7 +3651,7 @@
                             i.value = ''; i.dispatchEvent(new Event('change'));
                         });
                         window._de_xuat_nhan = {};
-                        try { hienDeXuatAnh(document.querySelector('#form-bo-sung .khoi-anh'), data.anh_tom_tat); } catch (e) {}
+                        try { hienDeXuatAnh(document.querySelector('#form-bo-sung .khoi-anh'), data.anh_tom_tat); bsTrangThaiAnh(data.anh_tom_tat); } catch (e) {}
                         const box = document.getElementById('bs-de-xuat');
                         box.innerHTML = '';
                         const the = dungTheDeXuat(document, data, O_FORM_BOSUNG);
@@ -3645,6 +3706,8 @@
                 alert("Có ảnh bằng lái đang cảnh báo — hãy chụp lại hoặc bấm 'Ảnh đã rõ, vẫn dùng'.");
                 return;
             }
+            const chuaRo = [...document.querySelectorAll('#form-bo-sung input[type=file]')].find(i => i._dangKiem || i._canhBaoChua);
+            if (chuaRo) { chuaRo.closest('.upload-card').scrollIntoView({ block: 'center' }); return; }
             if (gplxThieuMat(document.getElementById('form-bo-sung'))) return;
 
             document.getElementById('btn-luu-bosung').innerText = 'ĐANG LƯU...';
@@ -3707,7 +3770,7 @@
                 if (co_anh_moi) {
                     updatePayload.anh_data = anh_data_moi;
                     updatePayload.ocr_lai = { truong_khach_sua: truongSua };
-                } else if (window._hs_hien_tai.ocr_lai) {
+                } else {
                     updatePayload.ocr_lai = { da_xem: true };   // đã xem thẻ đề xuất → không hiện lại
                 }
 
@@ -3725,8 +3788,7 @@
                     ? "✅ Đã lưu bổ sung + upload ảnh mới!\nHệ thống sẽ quét lại ảnh và đồng bộ về máy tính."
                     : "✅ Đã lưu bổ sung thành công!\nHệ thống sẽ tự động đồng bộ về máy tính.";
                 alert(msg);
-                document.getElementById('form-bo-sung').style.display = 'none';
-                document.getElementById('ket-qua-tracuu').innerHTML = '';
+                traCuuThuCong();
 
             } catch(e) {
                 alert("Lỗi lưu: " + e.message);
